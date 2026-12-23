@@ -132,12 +132,13 @@
          (keys :array)
          (values :array)
          (scale :float)
+         (window-size :int :default -1)
          (mask-mode :string :default "")
          (mask-arr :array-or-null :default nil)
          (sinks :array-or-null :default nil)
          (force-fused :bool :default nil))
   :stream t
-  :doc "C: int mlx_fast_scaled_dot_product_attention( mlx_array* res, const mlx_array queries, const mlx_array keys, const mlx_array values, float scale, const char* mask_mode, const mlx_array mask_arr /* may be null */ , const mlx_array sinks /* may be null */ , bool force_fused, const mlx_stream s)")
+  :doc "C: int mlx_fast_scaled_dot_product_attention( mlx_array* res, const mlx_array queries, const mlx_array keys, const mlx_array values, float scale, int window_size, const char* mask_mode, const mlx_array mask_arr /* may be null */ , const mlx_array sinks /* may be null */ , bool force_fused, const mlx_stream s)")
 
 (define-op mlx.fft:fft mlx-ffi:mlx-fft-fft
   :returns (:array)

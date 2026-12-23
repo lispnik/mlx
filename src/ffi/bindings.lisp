@@ -776,6 +776,10 @@ C: int _mlx_array_is_col_contiguous(bool* res, const mlx_array arr)"
 ;;; ------------------------------------------------------------------
 ;;; cuda.h
 
+(define-mlx-function ("mlx_cuda_get_arch_list" mlx-cuda-get-arch-list) :int
+  "C: int mlx_cuda_get_arch_list(mlx_vector_string* res)"
+  (res :pointer))
+
 (define-mlx-function ("mlx_cuda_is_available" mlx-cuda-is-available) :int
   "C: int mlx_cuda_is_available(bool* res)"
   (res :pointer))
@@ -1341,12 +1345,13 @@ C: void mlx_set_error_handler( mlx_error_handler_func handler, void* data, void 
   (s mlx-stream))
 
 (define-mlx-function ("mlx_fast_scaled_dot_product_attention" mlx-fast-scaled-dot-product-attention) :int
-  "C: int mlx_fast_scaled_dot_product_attention( mlx_array* res, const mlx_array queries, const mlx_array keys, const mlx_array values, float scale, const char* mask_mode, const mlx_array mask_arr /* may be null */ , const mlx_array sinks /* may be null */ , bool force_fused, const mlx_stream s)"
+  "C: int mlx_fast_scaled_dot_product_attention( mlx_array* res, const mlx_array queries, const mlx_array keys, const mlx_array values, float scale, int window_size, const char* mask_mode, const mlx_array mask_arr /* may be null */ , const mlx_array sinks /* may be null */ , bool force_fused, const mlx_stream s)"
   (res :pointer)
   (queries mlx-array)
   (keys mlx-array)
   (values mlx-array)
   (scale :float)
+  (window-size :int)
   (mask-mode :string)
   (mask-arr mlx-array)
   (sinks mlx-array)
@@ -2062,6 +2067,10 @@ C: int mlx_map_string_to_string_iterator_next( const char** key, const char** va
 
 (define-mlx-function ("mlx_metal_is_available" mlx-metal-is-available) :int
   "C: int mlx_metal_is_available(bool* res)"
+  (res :pointer))
+
+(define-mlx-function ("mlx_metal_is_nax_available" mlx-metal-is-nax-available) :int
+  "C: int mlx_metal_is_nax_available(bool* res)"
   (res :pointer))
 
 (define-mlx-function ("mlx_metal_set_metallib_path" mlx-metal-set-metallib-path) :int
@@ -5072,6 +5081,7 @@ C: int mlx_string_free(mlx_string str)"
             mlx-disable-compile
             mlx-enable-compile
             mlx-set-compile-mode
+            mlx-cuda-get-arch-list
             mlx-cuda-is-available
             mlx-device-new
             mlx-device-new-type
@@ -5257,6 +5267,7 @@ C: int mlx_string_free(mlx_string str)"
             mlx-set-wired-limit
             mlx-metal-get-metallib-path
             mlx-metal-is-available
+            mlx-metal-is-nax-available
             mlx-metal-set-metallib-path
             mlx-metal-start-capture
             mlx-metal-stop-capture

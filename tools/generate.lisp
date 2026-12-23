@@ -476,7 +476,7 @@ doc comments become @@DOC<n>@@ markers indexing *DOCS*."
     ("sparse" . "nil") ("indexing" . "\"xy\"") ("inverted" . "nil")
     ("upper" . "nil") ("UPLO" . "\"L\"") ("compute_uv" . "t")
     ("loc" . "0.0") ("scale" . "1.0") ("width" . "4") ("eps" . "1e-5")
-    ("traditional" . "nil") ("mask_mode" . "\"\"") ("norm" . ":backward")
+    ("traditional" . "nil") ("window_size" . "-1") ("mask_mode" . "\"\"") ("norm" . ":backward")
     ("d" . "1d0") ("num" . "50") ("block_size" . "64") ("nan" . "0.0")
     ("dtype" . ":float32")))
 
